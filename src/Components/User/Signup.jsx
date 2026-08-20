@@ -27,10 +27,12 @@ const Signup = () => {
       });
       console.log("response", data);
       alert("user added successfully");
+
       setUserName("");
       setEmail("");
       setPassword("");
-      navigate("/login");
+
+      navigate("/otp", { state: { email } });
     } catch (error) {
       console.error("Signup Error:", error);
       alert(error.message);

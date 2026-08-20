@@ -30,3 +30,56 @@ export const loginUser = async (userdata) => {
   }
   return data;
 };
+
+export const otp_data = async (userdata) => {
+  try {
+    const response = await fetch(`${BASE_URL}/verifyotp`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userdata),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      // Throw with status code for better error handling
+      throw new Error(
+        data.message || `Error ${response.status}: ${response.statusText}`,
+      );
+    }
+    return data;
+  } catch (error) {
+    // Handle network errors
+    if (error.name === "TypeError" && error.message === "Failed to fetch") {
+      throw new Error("Network error. Please check your connection.");
+    }
+    throw error;
+  }
+};
+
+export const get_Users = async () => {
+  const response = await fetch(`${BASE_URL}/get_user`);
+
+  if (!response.ok) {
+    throw new Error("failed to fetch data");
+  }
+
+  const data = await response.json();
+  return data;
+};
+
+export const current_login_user = async () => {
+  const response = await fetch(`${BASE_URL}/current_user`, {
+    method: "GET",
+    credentials: "include",
+  });
+
+  if (!response.ok) {
+    throw new Error("Failed to get current user");
+  }
+
+  const data = await response.json();
+  return data;
+};

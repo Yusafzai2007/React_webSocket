@@ -1,0 +1,18 @@
+    .otp-input {
+            width: 4rem;
+            height: 5rem;
+            text-align: center;
+            font-size: 2.25rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+
+        .otp-input::-webkit-outer-spin-button,
+        .otp-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .otp-input[type="number"] {
+            -moz-appearance: textfield;
+        }

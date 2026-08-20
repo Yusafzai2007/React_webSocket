@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import { loginUser } from "../Services/User/userService";
-import { NavLink } from "react-router-dom";
-
+import { NavLink, useNavigate } from "react-router-dom";
 function Login() {
   const [email, setemail] = useState("");
   const [password, setPassword] = useState("");
+
+  const navigate = useNavigate();
 
   const logindata = async (e) => {
     e.preventDefault();
@@ -23,6 +24,7 @@ function Login() {
       });
       console.log("response", data);
       alert("user login successfully");
+      navigate("/Sidebar_users");
       setemail("");
       setPassword("");
     } catch (error) {
