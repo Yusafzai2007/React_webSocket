@@ -1,8 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Outlet, Link } from "react-router-dom";
-import { current_login_user, get_Users } from "../Services/User/userService";
+import { Outlet, Link, useNavigate } from "react-router-dom"; // useNavigate import karo
+import {
+  current_login_user,
+  get_Users,
+  logoutUser,
+} from "../Services/User/userService"; // logoutUser import karo
 
 const Sidebar_users = () => {
+  const navigate = useNavigate(); // navigate hook initialize karo
+
   useEffect(() => {
     getUsersdata();
     currentuserdata();
@@ -31,6 +37,23 @@ const Sidebar_users = () => {
       console.log("current user", error);
     }
   }
+
+  // Logout function
+  const handleLogout = async () => {
+    try {
+      const result = await logoutUser();
+      console.log("Logout successful:", result);
+
+      // Redirect to login page
+      navigate("/login"); // ya "/" agar login page root hai
+
+      // Agar chaho toh page refresh bhi kar sakte ho
+      // window.location.reload();
+    } catch (error) {
+      console.error("Logout failed:", error);
+      alert("Logout failed. Please try again.");
+    }
+  };
 
   // Toggle mobile menu
   const toggleMobileMenu = () => {
@@ -172,7 +195,7 @@ const Sidebar_users = () => {
           ))}
         </div>
 
-        {/* Admin User */}
+        {/* Admin User - Updated with Logout Button */}
         <div className="p-3 sm:p-4 border-t border-slate-700 flex items-center justify-between bg-slate-800/50 backdrop-blur-sm">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <div className="relative flex-shrink-0">
@@ -190,7 +213,13 @@ const Sidebar_users = () => {
               <p className="text-xs text-cyan-400 font-medium">Online</p>
             </div>
           </div>
-          <button className="text-slate-400 hover:text-cyan-400 p-1.5 sm:p-2 rounded-lg hover:bg-slate-700/50 transition-all duration-300 flex-shrink-0">
+
+          {/* Logout Button - Yahan change kiya hai */}
+          <button
+            onClick={handleLogout} // Logout function attach kiya
+            className="text-slate-400 hover:text-cyan-400 p-1.5 sm:p-2 rounded-lg hover:bg-slate-700/50 transition-all duration-300 flex-shrink-0"
+            title="Logout" // Tooltip for better UX
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-4 w-4 sm:h-5 sm:w-5"
@@ -212,7 +241,7 @@ const Sidebar_users = () => {
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
         <div
-          className="fixed inset-0  bg-black/60 backdrop-blur-sm z-30 lg:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 lg:hidden"
           onClick={toggleMobileMenu}
         />
       )}

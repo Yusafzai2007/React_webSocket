@@ -23,9 +23,6 @@ export const get_Messages = async (id) => {
   return data;
 };
 
-
-
-
 export const send_Messages = async (receiverId, message, image) => {
   const url = `${BASE_URL}/create-messages/${receiverId}`;
 
@@ -56,24 +53,35 @@ export const send_Messages = async (receiverId, message, image) => {
   return data;
 };
 
+// Add this to your existing service file
+  
+export const delete_Message = async (messageId) => {
+  const url = `${BASE_URL}/Delete_Message/${messageId}`;
 
+  console.log("Delete Message URL:", url);
 
+  const response = await fetch(url, {
+    method: "DELETE",
+    credentials: "include",
+  });
 
+  const contentType = response.headers.get("content-type");
 
+  let data;
 
+  if (contentType?.includes("application/json")) {
+    data = await response.json();
+  } else {
+    const text = await response.text();
+    console.log("Non-JSON response:", text);
+    throw new Error(`Server returned ${response.status}`);
+  }
 
+  console.log("Delete Message Response:", data);
 
+  if (!response.ok) {
+    throw new Error(data?.message || "Message deletion failed");
+  }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+  return data;
+};

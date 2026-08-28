@@ -60,7 +60,11 @@ export const otp_data = async (userdata) => {
 };
 
 export const get_Users = async () => {
-  const response = await fetch(`${BASE_URL}/get_user`);
+  const url = `${BASE_URL}/get_user`
+  
+  const response=await fetch(url,{
+    credentials:"include"
+  })
 
   if (!response.ok) {
     throw new Error("failed to fetch data");
@@ -83,3 +87,32 @@ export const current_login_user = async () => {
   const data = await response.json();
   return data;
 };
+
+// UserService.js mein yeh function add karo
+
+export const logoutUser = async () => {
+  try {
+    const response = await fetch(`${BASE_URL}/logout`, {
+      method: "POST",
+      credentials: "include", // Important: cookies clear karne ke liye
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Logout failed");
+    }
+
+    return data;
+  } catch (error) {
+    if (error.name === "TypeError" && error.message === "Failed to fetch") {
+      throw new Error("Network error. Please check your connection.");
+    }
+    throw error;
+  }
+};
+
+
