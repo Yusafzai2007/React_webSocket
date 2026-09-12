@@ -172,7 +172,7 @@ function SendMessage() {
           <button
             type="button"
             onClick={handleSend}
-            className="bg-[#00A884] hover:bg-[#008F72] text-white p-2.5 rounded-full transition-all duration-300 flex-shrink-0 shadow-lg"
+            className="bg-[#00A884] hover:bg-[#008F72] text-white p-2.5 rounded-full cursor-pointer transition-all duration-300 flex-shrink-0 shadow-lg"
           >
             <svg
               className="w-5 h-5"
@@ -191,7 +191,7 @@ function SendMessage() {
         ) : (
           <button
             type="button"
-            className="bg-[#00A884] hover:bg-[#008F72] text-white p-2.5 rounded-full transition-all duration-300 flex-shrink-0"
+            className="bg-[#00A884] cursor-pointer hover:bg-[#008F72] text-white p-2.5 rounded-full transition-all duration-300 flex-shrink-0"
           >
             🎤
           </button>
